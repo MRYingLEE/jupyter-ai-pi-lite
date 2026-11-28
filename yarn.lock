@@ -1582,6 +1582,7 @@ __metadata:
     "@jupyterlab/settingregistry": ^4.5.8
     "@jupyterlab/translation": ^4.5.8
     "@jupyterlite/cockle": ^1.10.1
+    "@jupyterlite/javascript-kernel": ^0.4.0-alpha.5
     "@lumino/commands": ^2.3.2
     "@lumino/coreutils": ^2.2.1
     "@lumino/messaging": ^2.0.3
@@ -1923,7 +1924,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/coreutils@npm:^6.0.0, @jupyterlab/coreutils@npm:^6.5.0, @jupyterlab/coreutils@npm:^6.5.4, @jupyterlab/coreutils@npm:^6.5.8, @jupyterlab/coreutils@npm:^6.6.6, @jupyterlab/coreutils@npm:^6.6.7, @jupyterlab/coreutils@npm:~6.6.7":
+"@jupyterlab/coreutils@npm:^6.0.0, @jupyterlab/coreutils@npm:^6.5.0, @jupyterlab/coreutils@npm:^6.5.4, @jupyterlab/coreutils@npm:^6.5.8, @jupyterlab/coreutils@npm:^6.6.0, @jupyterlab/coreutils@npm:^6.6.6, @jupyterlab/coreutils@npm:^6.6.7, @jupyterlab/coreutils@npm:~6.6.7":
   version: 6.6.7
   resolution: "@jupyterlab/coreutils@npm:6.6.7"
   dependencies:
@@ -2118,7 +2119,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/nbformat@npm:^3.0.0 || ^4.0.0-alpha.21 || ^4.0.0, @jupyterlab/nbformat@npm:^4.6.6, @jupyterlab/nbformat@npm:^4.6.7, @jupyterlab/nbformat@npm:~4.6.7":
+"@jupyterlab/nbformat@npm:^3.0.0 || ^4.0.0-alpha.21 || ^4.0.0, @jupyterlab/nbformat@npm:^4.6.0, @jupyterlab/nbformat@npm:^4.6.6, @jupyterlab/nbformat@npm:^4.6.7, @jupyterlab/nbformat@npm:~4.6.7":
   version: 4.6.7
   resolution: "@jupyterlab/nbformat@npm:4.6.7"
   dependencies:
@@ -2441,6 +2442,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@jupyterlite/javascript-kernel@npm:^0.4.0-alpha.5":
+  version: 0.4.0-alpha.5
+  resolution: "@jupyterlite/javascript-kernel@npm:0.4.0-alpha.5"
+  dependencies:
+    "@jupyterlab/coreutils": ^6.6.0
+    "@jupyterlab/nbformat": ^4.6.0
+    "@jupyterlite/services": ^0.8.0
+    "@lumino/coreutils": ^2.2.2
+    "@lumino/disposable": ^2.1.5
+    astring: ^1.9.0
+    comlink: ^4.3.1
+    meriyah: ^4.3.9
+  checksum: 38944286d71aebbd2bd09da17fabd8e82f51e958e844fb18aa3e8919186d47738020e8367cddd1183474630317d40b3673699a8d79e9f01ce709942bf49a238a
+  languageName: node
+  linkType: hard
+
 "@jupyterlite/localforage@npm:^0.8.8":
   version: 0.8.8
   resolution: "@jupyterlite/localforage@npm:0.8.8"
@@ -2453,7 +2470,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlite/services@npm:^0.8.0 || ^0.9.0, @jupyterlite/services@npm:^0.8.8":
+"@jupyterlite/services@npm:^0.8.0, @jupyterlite/services@npm:^0.8.0 || ^0.9.0, @jupyterlite/services@npm:^0.8.8":
   version: 0.8.8
   resolution: "@jupyterlite/services@npm:0.8.8"
   dependencies:
@@ -4228,6 +4245,15 @@ __metadata:
   version: 2.0.0
   resolution: "astral-regex@npm:2.0.0"
   checksum: 876231688c66400473ba505731df37ea436e574dd524520294cc3bbc54ea40334865e01fa0d074d74d036ee874ee7e62f486ea38bc421ee8e6a871c06f011766
+  languageName: node
+  linkType: hard
+
+"astring@npm:^1.9.0":
+  version: 1.9.0
+  resolution: "astring@npm:1.9.0"
+  bin:
+    astring: bin/astring
+  checksum: 69ffde3643f5280c6846231a995af878a94d3eab41d1a19a86b8c15f456453f63a7982cf5dd72d270b9f50dd26763a3e1e48377c961b7df16f550132b6dba805
   languageName: node
   linkType: hard
 
@@ -6963,6 +6989,13 @@ __metadata:
   version: 1.4.1
   resolution: "merge2@npm:1.4.1"
   checksum: 7268db63ed5169466540b6fb947aec313200bcf6d40c5ab722c22e242f651994619bcd85601602972d3c85bd2cc45a358a4c61937e9f11a061919a1da569b0c2
+  languageName: node
+  linkType: hard
+
+"meriyah@npm:^4.3.9":
+  version: 4.5.0
+  resolution: "meriyah@npm:4.5.0"
+  checksum: 07b3225ac4528a2572d70ef6499fc97b1934558d49f968b14f167078439e7bc5e5da09fdb8bee9f8e16258fdf9822259054e6d312bd668c5678dfdf2849e3c6a
   languageName: node
   linkType: hard
 
