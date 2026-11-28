@@ -159,6 +159,12 @@ reads one. Paste an image with Ctrl+V on macOS or Alt+V on the other systems
 | `browser_fetch` and other registry tools | The tools of the agent-lite tool registry                               |
 | `mcp__<server>__<tool>`                  | The tools of the HTTP MCP servers of the MCP settings                   |
 
+The Pi Lite extension also makes the Jupyter AI command tools available to
+JavaScript-kernel sessions through the host bridge. Sessions using
+`@jupyterlite/pi-coding-agent` can opt in with
+`createJupyterTools({ includeJupyterCommands: true })`; command execution
+requires approval in JupyterLab.
+
 The JupyterLab files appear under `/drive`, as in the terminal. Only `/drive`
 is shared between the file tools, `bash`, the kernels and JupyterLab: files at
 other paths (for example `/tmp`) stay in the memory of the page. `bash` is

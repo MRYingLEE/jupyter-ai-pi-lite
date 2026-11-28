@@ -16,6 +16,7 @@ import { IMcpManager } from 'jupyter-mcp-manager';
 import { ISecretsManager, SecretsManager } from 'jupyter-secrets-manager';
 
 import { PiAgent } from './agent';
+import kernelCommandTools from './runtime/kernel-command-tools';
 // The chats that are already open get the persona at activation.
 // eslint-disable-next-line jupyter/prefer-lazy-imports
 import { attachPiChat } from './persona';
@@ -178,7 +179,12 @@ const providerRegistryPlugin: JupyterFrontEndPlugin<IPiProviderRegistry> = {
   }
 };
 
-export default [agentPlugin, personaPlugin, providerRegistryPlugin];
+export default [
+  agentPlugin,
+  personaPlugin,
+  providerRegistryPlugin,
+  kernelCommandTools
+];
 
 export { IPiAgent, IPiProviderRegistry } from './tokens';
 export type {

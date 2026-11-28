@@ -1580,6 +1580,7 @@ __metadata:
     "@jupyterlab/settingregistry": ^4.5.8
     "@jupyterlab/translation": ^4.5.8
     "@jupyterlite/cockle": ^1.9.1
+    "@jupyterlite/javascript-kernel": ^0.4.0-alpha.5
     "@lumino/commands": ^2.3.2
     "@lumino/coreutils": ^2.2.1
     "@lumino/messaging": ^2.0.3
@@ -1921,7 +1922,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/coreutils@npm:^6.0.0, @jupyterlab/coreutils@npm:^6.5.0, @jupyterlab/coreutils@npm:^6.5.4, @jupyterlab/coreutils@npm:^6.5.8, @jupyterlab/coreutils@npm:^6.6.6, @jupyterlab/coreutils@npm:~6.6.5":
+"@jupyterlab/coreutils@npm:^6.0.0, @jupyterlab/coreutils@npm:^6.5.0, @jupyterlab/coreutils@npm:^6.5.4, @jupyterlab/coreutils@npm:^6.5.8, @jupyterlab/coreutils@npm:^6.6.0, @jupyterlab/coreutils@npm:^6.6.6, @jupyterlab/coreutils@npm:~6.6.5":
   version: 6.6.6
   resolution: "@jupyterlab/coreutils@npm:6.6.6"
   dependencies:
@@ -2116,7 +2117,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/nbformat@npm:^3.0.0 || ^4.0.0-alpha.21 || ^4.0.0, @jupyterlab/nbformat@npm:^4.6.6, @jupyterlab/nbformat@npm:~4.6.5":
+"@jupyterlab/nbformat@npm:^3.0.0 || ^4.0.0-alpha.21 || ^4.0.0, @jupyterlab/nbformat@npm:^4.6.0, @jupyterlab/nbformat@npm:^4.6.6, @jupyterlab/nbformat@npm:~4.6.5":
   version: 4.6.6
   resolution: "@jupyterlab/nbformat@npm:4.6.6"
   dependencies:
@@ -2436,6 +2437,22 @@ __metadata:
     rimraf: ^6.0.1
     zod: ^3.23.8
   checksum: 46a288fa294590a2f54e649f72d3991714dfe5aef163470a690d337c73efee55b4fb50049f18245f3a581ac44bf2a9853830a5bb59d444340840a6475e96029d
+  languageName: node
+  linkType: hard
+
+"@jupyterlite/javascript-kernel@npm:^0.4.0-alpha.5":
+  version: 0.4.0-alpha.5
+  resolution: "@jupyterlite/javascript-kernel@npm:0.4.0-alpha.5"
+  dependencies:
+    "@jupyterlab/coreutils": ^6.6.0
+    "@jupyterlab/nbformat": ^4.6.0
+    "@jupyterlite/services": ^0.8.0
+    "@lumino/coreutils": ^2.2.2
+    "@lumino/disposable": ^2.1.5
+    astring: ^1.9.0
+    comlink: ^4.3.1
+    meriyah: ^4.3.9
+  checksum: 38944286d71aebbd2bd09da17fabd8e82f51e958e844fb18aa3e8919186d47738020e8367cddd1183474630317d40b3673699a8d79e9f01ce709942bf49a238a
   languageName: node
   linkType: hard
 
@@ -4226,6 +4243,15 @@ __metadata:
   version: 2.0.0
   resolution: "astral-regex@npm:2.0.0"
   checksum: 876231688c66400473ba505731df37ea436e574dd524520294cc3bbc54ea40334865e01fa0d074d74d036ee874ee7e62f486ea38bc421ee8e6a871c06f011766
+  languageName: node
+  linkType: hard
+
+"astring@npm:^1.9.0":
+  version: 1.9.0
+  resolution: "astring@npm:1.9.0"
+  bin:
+    astring: bin/astring
+  checksum: 69ffde3643f5280c6846231a995af878a94d3eab41d1a19a86b8c15f456453f63a7982cf5dd72d270b9f50dd26763a3e1e48377c961b7df16f550132b6dba805
   languageName: node
   linkType: hard
 
@@ -6964,6 +6990,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"meriyah@npm:^4.3.9":
+  version: 4.5.0
+  resolution: "meriyah@npm:4.5.0"
+  checksum: 07b3225ac4528a2572d70ef6499fc97b1934558d49f968b14f167078439e7bc5e5da09fdb8bee9f8e16258fdf9822259054e6d312bd668c5678dfdf2849e3c6a
+  languageName: node
+  linkType: hard
+
 "mermaid@npm:^11.15.0":
   version: 11.17.2
   resolution: "mermaid@npm:11.17.2"
@@ -8553,11 +8586,11 @@ __metadata:
 
 "typescript@patch:typescript@~5.8.0#~builtin<compat/typescript>":
   version: 5.8.3
-  resolution: "typescript@patch:typescript@npm%3A5.8.3#~builtin<compat/typescript>::version=5.8.3&hash=85af82"
+  resolution: "typescript@patch:typescript@npm%3A5.8.3#~builtin<compat/typescript>::version=5.8.3&hash=5786d5"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 1b503525a88ff0ff5952e95870971c4fb2118c17364d60302c21935dedcd6c37e6a0a692f350892bafcef6f4a16d09073fe461158547978d2f16fbe4cb18581c
+  checksum: f1743b6850976b3debf7cbd53d2bc0b67e75d47eb6410db564c8bb475e92a8a48f8a3fcd14d89cf93426835281c31a8f8a94dad90be4dc899279a898532ba97f
   languageName: node
   linkType: hard
 
