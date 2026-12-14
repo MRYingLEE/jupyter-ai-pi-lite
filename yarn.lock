@@ -1597,7 +1597,7 @@ __metadata:
     jupyter-mcp-manager: ^0.2.0
     jupyter-secrets-manager: ^0.5.0
     memfs: ^4.17.0
-    minimatch: ^11.0.3
+    minimatch: ^11.0.10
     npm-run-all2: ^7.0.1
     path-browserify: ^1.0.1
     react: ^18.3.1
@@ -5202,14 +5202,14 @@ __metadata:
   linkType: hard
 
 "dompurify@npm:^3.3.3":
-  version: 3.4.17
-  resolution: "dompurify@npm:3.4.17"
+  version: 3.5.1
+  resolution: "dompurify@npm:3.5.1"
   dependencies:
     "@types/trusted-types": ^2.0.7
   dependenciesMeta:
     "@types/trusted-types":
       optional: true
-  checksum: 7db2c669f966047fc605321df29369acd8bf25265309b169eca620b79dfa30cc87142fa83b868ddca3636527e97e85afd76a583ea82b68303050218216e1c8b6
+  checksum: 90a39d715b5b30dd160777c8c5801c6fdb7123c287c5db43fa9d7fab40a650cd2796c6db63293a9c98e4b8907d8886878e9d9dfee91288ffb94be5c0e76a8b94
   languageName: node
   linkType: hard
 
@@ -7024,7 +7024,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:11.0.9, minimatch@npm:^11.0.1, minimatch@npm:^11.0.3, minimatch@npm:^11.0.5":
+"minimatch@npm:11.0.9":
   version: 11.0.9
   resolution: "minimatch@npm:11.0.9"
   dependencies:
@@ -7040,6 +7040,16 @@ __metadata:
   dependencies:
     brace-expansion: ^5.0.8
   checksum: 6f3d0ba7654a6d667dc1787a3684192d65e130cbcf02c1b0cf0d0b2f7f69ab41703d4d255dc171632dc25994527a35fb6ea7d44cc6132e4d93de5a2efb210bd1
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.10, minimatch@npm:^11.0.5":
+  version: 11.0.13
+  resolution: "minimatch@npm:11.0.13"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": ^1.1.0
+    brace-expansion: ^5.0.12
+  checksum: 254ce06890b6aa00aeeaefae088bfc257ef3b7ad61070c7f07344fdfce3297fa57ca8514b7469996cf393664a4bb0ef4215c2795ef634ebe6a7a9f82b2453eb3
   languageName: node
   linkType: hard
 

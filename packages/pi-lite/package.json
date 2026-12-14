@@ -75,7 +75,7 @@
     "jupyter-mcp-manager": "^0.2.0",
     "jupyter-secrets-manager": "^0.5.0",
     "memfs": "^4.17.0",
-    "minimatch": "^11.0.3",
+    "minimatch": "^11.0.10",
     "path-browserify": "^1.0.1",
     "react": "^18.3.1",
     "readable-stream": "^4.7.0",

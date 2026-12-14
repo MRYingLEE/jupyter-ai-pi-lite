@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "jupyter-ai-pi-lite Integration Tests",
   "private": true,
+  "packageManager": "yarn@3.5.0",
   "workspaces": [
     "extension"
   ],

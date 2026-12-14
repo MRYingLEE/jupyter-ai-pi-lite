@@ -2,6 +2,7 @@
   "name": "jupyter-ai-pi-lite-monorepo",
   "version": "0.2.4",
   "private": true,
+  "packageManager": "yarn@3.5.0",
   "description": "Monorepo for the pi coding agent persona of Jupyter AI",
   "workspaces": [
     "packages/*"
