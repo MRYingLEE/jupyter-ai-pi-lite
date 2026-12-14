@@ -2,6 +2,30 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.5
+
+([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.4...2a8cb105a57b3988084febce2bb7ae7a96d72dbd))
+
+### Enhancements made
+
+- Support cockle escapes [#27](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/27) ([@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Set the Yarn version for Dependabot [#28](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/28) ([@jtpio](https://github.com/jtpio))
+- Update pi to 1.10.0 [#26](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/26) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-12-11&to=2026-12-14&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-12-11..2026-12-14&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.2.4
 
 ([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.3...5baebc7487cf2f6345ee753de7a43d8e6c292357))
@@ -18,8 +42,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-12-04&to=2026-12-11&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-12-04..2026-12-11&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.2.3
 

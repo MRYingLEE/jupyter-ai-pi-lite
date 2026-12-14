@@ -856,7 +856,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "jupyter-ai-pi-lite", specifier = "==0.2.4" },
+    { name = "jupyter-ai-pi-lite", specifier = "==0.2.5" },
     { name = "jupyterlite-core", specifier = ">=0.8.6" },
     { name = "jupyterlite-terminal", specifier = ">=1.9.0,<2" },
 ]
