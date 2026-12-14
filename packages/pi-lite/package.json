@@ -47,10 +47,10 @@
     "watch:labextension": "jupyter-builder watch ."
   },
   "dependencies": {
-    "@earendil-works/pi-ai": "^1.9.1",
-    "@earendil-works/pi-coding-agent": "^1.9.1",
-    "@earendil-works/pi-mcp": "^1.9.1",
-    "@earendil-works/pi-tui": "^1.9.1",
+    "@earendil-works/pi-ai": "^1.10.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-mcp": "^1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
     "@jupyter-ai/agent-lite": "^0.22.0",
     "@jupyter-ai/persona-manager": "^0.4.0",
     "@jupyter/chat": "^0.26.0",
