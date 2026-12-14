@@ -45,7 +45,7 @@
   "dependencies": {
     "@jupyter-ai/pi-lite": "^0.2.4",
     "@jupyterlab/application": "^4.5.8",
-    "@jupyterlite/terminal": "^1.8.0"
+    "@jupyterlite/terminal": "^1.9.0"
   },
   "devDependencies": {
     "@jupyter/builder": "^1.2.2",

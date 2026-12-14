@@ -842,7 +842,7 @@ requires-dist = [
     { name = "jupyterlab-night", specifier = ">=0.5.2" },
     { name = "jupyterlite-core", specifier = ">=0.8.6" },
     { name = "jupyterlite-pyodide-kernel", specifier = ">=0.8.5" },
-    { name = "jupyterlite-terminal", specifier = ">=1.8.0" },
+    { name = "jupyterlite-terminal", specifier = ">=1.9.0" },
 ]
 
 [[package]]
@@ -858,7 +858,7 @@ dependencies = [
 requires-dist = [
     { name = "jupyter-ai-pi-lite", specifier = "==0.2.4" },
     { name = "jupyterlite-core", specifier = ">=0.8.6" },
-    { name = "jupyterlite-terminal", specifier = ">=1.8.0,<2" },
+    { name = "jupyterlite-terminal", specifier = ">=1.9.0,<2" },
 ]
 
 [[package]]
@@ -1197,14 +1197,14 @@ wheels = [
 
 [[package]]
 name = "jupyterlite-terminal"
-version = "1.8.0"
+version = "1.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jupyterlite-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3f/f3/82209e356aaed77fd2c608ff2d435b56ed47dd13dcd87daf6ae421a2bf69/jupyterlite_terminal-1.8.0.tar.gz", hash = "sha256:efa07b0f77330546d6e6f28b66f7d2fb7a13c64e5df533476a614453a28d127f", size = 878215, upload-time = "2026-11-20T10:08:27.368Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5c/41/425b3a568d84e54b9f4f21cbb98e96703409942f26a29f7af575e90ab0c4/jupyterlite_terminal-1.9.0.tar.gz", hash = "sha256:9f519a92c52dc86903ff9e273937d122fafbdfbbc2ccc592d27cec0ac466e067", size = 1007808, upload-time = "2026-12-10T13:02:16.423Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/37/d0/01a19f9aa565be19b786e505dcb1e558dd195acd1fa98bd9bd5a1d8d47ae/jupyterlite_terminal-1.8.0-py3-none-any.whl", hash = "sha256:610a93fa36bc6c96e72bf0775fef00f2d3d7ca5e01f6850deae36b117e0a620b", size = 207501, upload-time = "2026-11-20T10:08:24.53Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/2f/a3dbb2e064123e41e8fbb82719e2eb954b5f3284530c9534947febc1e2de/jupyterlite_terminal-1.9.0-py3-none-any.whl", hash = "sha256:25c66834e1d57cf1502e7aa6098c1711c668a0124c0e43a26cc54a808f895d98", size = 228766, upload-time = "2026-12-10T13:02:13.323Z" },
 ]
 
 [[package]]

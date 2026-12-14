@@ -24,8 +24,8 @@ export const ANSI_PATTERN =
 
 const COCKLE_DESCRIPTION =
   'Execute a command line in cockle, the in-browser shell of JupyterLite (WebAssembly builds of common tools), in the current working directory. ' +
-  'Pipes (|), command lists (;, &&, || or newlines), $VAR expansion, here documents and file redirections (>, >>, 2>, 2>&1, <) are supported. ' +
-  'Not supported: command substitution ($(...) or backticks), \\ escapes, background jobs, python, node, pip or network access. ' +
+  'Pipes (|), command lists (;, &&, || or newlines), quotes and \\ escapes, $VAR expansion, here documents and file redirections (>, >>, 2>, 2>&1, <) are supported. ' +
+  'Not supported: command substitution ($(...) or backticks), background jobs, python, node, pip or network access. ' +
   'Commands read an empty stdin. ' +
   'Only /drive is shared with the file tools, the kernels and JupyterLab. ' +
   'Available commands include the coreutils (ls, cat, head, tail, wc, mkdir, cp, mv, rm, touch, sort, uniq, tr, cut, seq, date, stat...), grep, sed and the commands that the site adds (for example tree or git); run "cockle-config command" to list them all. ' +
@@ -37,7 +37,12 @@ const COCKLE_DESCRIPTION =
  */
 // eslint-disable-next-line no-control-regex
 const KEYS = /[\t\x04\x0c\x1b\x7f]/;
-const WORD = / *((?:'[^']*'|"[^"]*"|[^\s;&|<>'"])*)/y;
+/**
+ * The characters that a backslash escapes in double quotes. Outside quotes,
+ * it escapes any character.
+ */
+const DOUBLE_QUOTED_ESCAPES = '$`"\\\n';
+const WORD = / *((?:'[^']*'|"(?:\\.|[^"\\])*"|\\.|[^\s;&|<>'"\\])*)/y;
 /**
  * A redirection operator, with the descriptor that it duplicates (`2>&1`).
  */
@@ -71,21 +76,25 @@ export function hasCockleShell(commands: CommandRegistry): boolean {
 }
 
 /**
- * cockle has no escape character: each `'` goes in double quotes, in the
- * same word.
+ * A `'` ends single quotes: each `'` goes in double quotes, in the same word.
  */
 function quote(value: string): string {
   return "'" + value.replace(/'/g, "'\"'\"'") + "'";
 }
 
 /**
- * The word after the spaces at `start`, without its quotes, and the index
- * after it.
+ * The word after the spaces at `start`, without its quotes and escapes, and
+ * the index after it.
  */
 function readWord(text: string, start: number): [string, number] {
   WORD.lastIndex = start;
   const raw = WORD.exec(text)![1];
-  return [raw.replace(/'([^']*)'|"([^"]*)"/g, '$1$2'), WORD.lastIndex];
+  const word = raw.replace(
+    /'([^']*)'|"((?:\\.|[^"\\])*)"|\\(.)/g,
+    (match, single?: string, double?: string, escaped?: string) =>
+      single ?? escaped ?? double!.replace(/\\([$`"\\])/g, '$1')
+  );
+  return [word, WORD.lastIndex];
 }
 
 /**
@@ -124,6 +133,12 @@ function commandParts(code: string): IShellPart[] {
   let quoted = '';
   let piped = false;
   let input = false;
+  // The index of the last escaped character, and the end of the last `|`
+  // of the part.
+  let escaped = -1;
+  let pipe = -1;
+  const endsWithPipe = () =>
+    pipe >= 0 && !part.code.slice(pipe).replace(PADDING, '');
   const endCommand = () => {
     if (!piped && !input) {
       // A headless command that reads stdin would wait until the timeout.
@@ -133,35 +148,59 @@ function commandParts(code: string): IShellPart[] {
   };
   const close = (condition?: IShellPart['condition']) => {
     if (part.code.trim()) {
-      endCommand();
-      part.code = part.code.replace(PADDING, '');
-      if (part.code.endsWith('|')) {
+      if (endsWithPipe()) {
         throw new Error('The command ends with |');
       }
+      endCommand();
+      part.code = part.code.replace(PADDING, '');
       parts.push(part);
     } else if (condition) {
       throw new Error(`The command has no command before ${condition}`);
     }
     part = { code: '', condition };
     piped = input = false;
+    pipe = -1;
+  };
+  const checkContinuation = () => {
+    if (heredocs.length) {
+      throw new Error(
+        'cockle runs a here document at the end of its line: put the rest of the pipeline on the line of the <<'
+      );
+    }
   };
   for (let i = 0; i < text.length; i++) {
     const char = text[i];
+    const next = text[i + 1];
+    if (
+      char === '\\' &&
+      quoted !== "'" &&
+      next !== undefined &&
+      (!quoted || DOUBLE_QUOTED_ESCAPES.includes(next))
+    ) {
+      // A backslash quotes the next character; before a newline, it
+      // continues the line.
+      if (next === '\n' && !quoted) {
+        checkContinuation();
+      }
+      part.code += char + next;
+      escaped = ++i;
+      continue;
+    }
     if (quoted) {
       quoted = char === quoted ? '' : quoted;
     } else if (char === "'" || char === '"') {
       quoted = char;
-    } else if (char === '#' && /[\s;&|()<>]/.test(text[i - 1] ?? ' ')) {
+    } else if (
+      char === '#' &&
+      escaped !== i - 1 &&
+      /[\s;&|()<>]/.test(text[i - 1] ?? ' ')
+    ) {
       i = text.indexOf('\n', i) - 1;
       continue;
     } else if (char === '\n') {
-      if (/(?:\\|\|\s*)$/.test(part.code)) {
-        // A newline after `\` or `|` continues the command.
-        if (heredocs.length) {
-          throw new Error(
-            'cockle runs a here document at the end of its line: put the rest of the pipeline on the line of the <<'
-          );
-        }
+      if (endsWithPipe()) {
+        // A newline after `|` continues the command.
+        checkContinuation();
         part.code += char;
         continue;
       }
@@ -188,6 +227,9 @@ function commandParts(code: string): IShellPart[] {
       continue;
     } else if (char === '|') {
       endCommand();
+      part.code += char;
+      pipe = part.code.length;
+      continue;
     } else if (char === '<' || char === '>') {
       REDIRECTION.lastIndex = i;
       const [token] = REDIRECTION.exec(text)!;
@@ -208,9 +250,7 @@ function commandParts(code: string): IShellPart[] {
     part.code += char;
   }
   if (quoted) {
-    throw new Error(
-      `The command has no closing ${quoted} quote (cockle has no \\ escapes)`
-    );
+    throw new Error(`The command has no closing ${quoted} quote`);
   }
   close();
   return parts;

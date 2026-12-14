@@ -61,7 +61,7 @@
     "@jupyterlab/services": "^7.5.8",
     "@jupyterlab/settingregistry": "^4.5.8",
     "@jupyterlab/translation": "^4.5.8",
-    "@jupyterlite/cockle": "^1.9.1",
+    "@jupyterlite/cockle": "^1.10.1",
     "@lumino/commands": "^2.3.2",
     "@lumino/coreutils": "^2.2.1",
     "@lumino/messaging": "^2.0.3",
