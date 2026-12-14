@@ -15,7 +15,11 @@ import {
   TuiMainScreen,
   type Terminal
 } from '@earendil-works/pi-tui';
-import { Termios, type IExternalRunContext } from '@jupyterlite/cockle';
+import {
+  PosixSignal,
+  Termios,
+  type IExternalRunContext
+} from '@jupyterlite/cockle';
 import fs from 'fs';
 import { resolveToCwd } from 'pi-coding-agent-package/dist/core/tools/path-utils.js';
 import path from 'path';
@@ -28,7 +32,6 @@ import { DRIVE, isAgentPath, isMissing, toContentsPath, volume } from './vfs';
 const { ICRNL, INLCR, IGNCR, IXON } = Termios.InputFlag;
 const { ECHO, ECHONL, ICANON, ISIG, IEXTEN } = Termios.LocalFlag;
 
-const RESIZE_POLL_MS = 250;
 const HANGUP_EXIT_CODE = 129;
 /**
  * Cockle hands over input in polled chunks: give a lone ESC more time than a
@@ -184,7 +187,7 @@ class CockleTerminal implements Terminal {
       input(`\x1b[200~${content}\x1b[201~`)
     );
     this._buffer = buffer;
-    this._resizeTimer = window.setInterval(() => {
+    this._context.onPosixSignal(PosixSignal.SIGWINCH, () => {
       const size = this._readSize();
       if (
         size.rows !== this._size.rows ||
@@ -193,7 +196,7 @@ class CockleTerminal implements Terminal {
         this._size = size;
         onResize();
       }
-    }, RESIZE_POLL_MS);
+    });
     this._themeObserver = new MutationObserver(() => {
       const light = document.body.dataset.jpThemeLight !== 'false';
       input(COLOR_SCHEME_REPORTS[light ? 'light' : 'dark']);
@@ -216,7 +219,7 @@ class CockleTerminal implements Terminal {
    */
   stop(): void {
     this._running = false;
-    window.clearInterval(this._resizeTimer);
+    this._context.onPosixSignal(PosixSignal.SIGWINCH, undefined);
     this._themeObserver?.disconnect();
     this._themeObserver = undefined;
     this._buffer?.destroy();
@@ -368,7 +371,6 @@ class CockleTerminal implements Terminal {
   private _buffer?: StdinBuffer;
   private _saved?: Termios.IFlags;
   private _size = { rows: 24, columns: 80 };
-  private _resizeTimer?: number;
   private _themeObserver?: MutationObserver;
   private _running = false;
   private _halted = false;
