@@ -1552,7 +1552,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@jupyter-ai/pi-lite-terminal@workspace:packages/pi-lite-terminal"
   dependencies:
-    "@jupyter-ai/pi-lite": ^0.2.5
+    "@jupyter-ai/pi-lite": ^0.2.6
     "@jupyter/builder": ^1.2.2
     "@jupyterlab/application": ^4.5.8
     "@jupyterlite/terminal": ^1.9.0
@@ -1562,7 +1562,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@jupyter-ai/pi-lite@^0.2.5, @jupyter-ai/pi-lite@workspace:packages/pi-lite":
+"@jupyter-ai/pi-lite@^0.2.6, @jupyter-ai/pi-lite@workspace:packages/pi-lite":
   version: 0.0.0-use.local
   resolution: "@jupyter-ai/pi-lite@workspace:packages/pi-lite"
   dependencies:

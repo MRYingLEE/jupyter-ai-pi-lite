@@ -2,6 +2,25 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.6
+
+([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.5...db734e37d5f2236f2cf66046ee78a7e9a92bec08))
+
+### Bugs fixed
+
+- Use SIGWINCH instead of polling the terminal size [#29](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/29) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-12-14&to=2026-12-15&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-12-14..2026-12-15&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.2.5
 
 ([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.4...2a8cb105a57b3988084febce2bb7ae7a96d72dbd))
@@ -23,8 +42,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-12-11&to=2026-12-14&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-12-11..2026-12-14&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.2.4
 
