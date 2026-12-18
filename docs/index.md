@@ -159,8 +159,8 @@ reads one. Paste an image with Ctrl+V on macOS or Alt+V on the other systems
 | `browser_fetch` and other registry tools | The tools of the agent-lite tool registry                               |
 | `mcp__<server>__<tool>`                  | The tools of the HTTP MCP servers of the MCP settings                   |
 
-The Pi Lite extension also makes the Jupyter AI command tools available to
-JavaScript-kernel sessions through the host bridge. Sessions using
+In Xeus-X deployments, the xeus extension exposes the Jupyter AI command tools
+to JavaScript sub-kernel sessions through its host bridge. Sessions using
 `@jupyterlite/pi-coding-agent` can opt in with
 `createJupyterTools({ includeJupyterCommands: true })`; command execution
 requires approval in JupyterLab.
